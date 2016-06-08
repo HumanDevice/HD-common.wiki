@@ -1,56 +1,55 @@
-Wersja 0.9.1 
+Version 0.9.1 
 
-# Standard wysyłania zapytań
-- kodowanie parametrów `form-data`
+# Request standard 
+- parameters format `form-data`
 
-chodzi o `[Object]parametr=wartosc`
-- obowiązuje Standard przesyłanych typów
+ie. `[Object]parametr=value`
+- applies `Types encoding standard`
 
-# Standard odbieranych danych
-- obowiązuje Standard przesyłanych typów
-- zwracany format: `JSON` (z pominięciem plików i specjalnych sytuacji)
+# Response standard
+- applies `Types encoding standard`
+- returned format: `JSON` (except files and special cases)
 
-## Standardowa ramka odbieranych danych
-**TODO standardowa ramka**
-- ramka opcjonalnie zawiera pole związane z pagowaniem
-- zawiera opcjonalnie język w który zwracana jest odpowiedź
+## Default response header
+- optionally contains data related to paging
+- optionally contains language that response is written in
 
-**TODO**
-### Przykład ramki
+### **TODO** Response example
 
 
-**TODO**
-###Pagowanie
 
-## Odpowiedzi w przypadku błędu
-- zawiera oznaczenie języka (`ISO 3166-1 alpha-2`), w jakim został dany format błędu zawarty
-- zawiera opis błędu dla użytkownika (przekazywany do UI)
-- zawiera opcjonalną mapę błędnych pól dla formularzy
-- kod HTTP jest zgodny ze stanem
+### **TODO** Paging
 
-**TODO**
-### Przykład ramki
+## Error response
+- contains country code (`ISO 3166-1 alpha-2`) that applies to user response message
+- Response message for user showed
+- optionally contains list of field in form that should be corrected
+- HTTP code is related to response
 
 
-# Standard przesyłanych typów
+### **TODO** Example
+
+
+# Types encoding standard
 
 ## `Boolean`, `Bool`
-- wartości `true` / `false`
-- wartości `0` / (`liczba > 0`), nie powinny być używane
+- values`true` and `false`
+- values (`number > 0`) and `0` shouldn't be used
 
-## Data
-- przekazywana jest jako czas Unixowy w standardzie `POSIX` (czyli sekundy od 1970)
-- w niekórych uzasadnionych sytuacjach format może zostać zmieniony na podany w Dodatkowych informacjach
+## Date
+- represented as Unix time in seconds (`POSIX` standard)
+- in some cases can be replaced by Date format in Additional information
 
-# Dodatkowe informacje
-- przy tworzeniu parserów, jeżeli nie sprawia to problemu powinno się traktować każdą inną wartość niż `0` i `false` jako `true`, nie jest to jednak wymagane i nie powinniśmy na tym polegać
-- specjalne sytuacje są związane z konkretnym projektem, nie powinny często występować
+# Additional information
+- if could be easily done, parses should interpret values other than `0` i `false` as `true`, this is optional and we shouldn't rely on it
+- special cases are special, they shouldn't occur normally
 
-## Data - format opcjonalny
-- reprezentowana jako `String` `"yyyy-MM-dd HH:mm:ss"`
-- czas 24 godzinny
-- strefa itp. pozostają do ustalenia w ramach projektu
+## Date - optional format
+- represented by `String` `"yyyy-MM-dd HH:mm:ss"`
+- 24 hour format
+- timezone and other are defined for specific project
 
 #Changelog
 ##08-06-16
-- utworzono standard (w sensie Mikołaj się mądrzył)
+- created standard (Mikołaj pretended to be smart)
+- translated to English
