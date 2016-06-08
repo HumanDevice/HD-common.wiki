@@ -41,7 +41,7 @@ ie. `[Object]parametr=value`
 - in some cases can be replaced by Date format in Additional information
 
 # Additional information
-- if could be easily done, parses should interpret values other than `0` i `false` as `true`, this is optional and we shouldn't rely on it
+- if could be easily done, parsers should interpret values other than `true` and `1` as false, this is optional and we shouldn't rely on it
 - special cases are special, they shouldn't occur normally
 
 ## Date - optional format
