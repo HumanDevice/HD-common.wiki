@@ -22,7 +22,7 @@ ie. `[Object]parametr=value`
 
 ## Error response
 - contains country code (`ISO 3166-1 alpha-2`) that applies to user response message
-- Response message for user showed
+- Response message for user to be shown
 - optionally contains list of field in form that should be corrected
 - HTTP code is related to response
 
