@@ -1,7 +1,8 @@
 Wersja 0.9.1 
 
 # Standard wysyłania zapytań
-- kodowanie parametrów form-data
+- kodowanie parametrów `form-data`
+
 chodzi o `[Object]parametr=wartosc`
 - obowiązuje Standard przesyłanych typów
 
