@@ -1,34 +1,62 @@
-Version 0.9.1 
-
 # Request standard 
 - parameters format `form-data`
 
 ie. `[Object]parametr=value`
 - applies `Types encoding standard`
 
+### Language
+- optional header contains country code (`ISO 3166-1 alpha-2`) that applies to user response message if available on server
+
+**Example**
+
+`language:pl`
+
 # Response standard
 - applies `Types encoding standard`
 - returned format: `JSON` (except files and special cases)
 
-## Default response header
-- optionally contains data related to paging
-- optionally contains language that response is written in
+## Default response
 
-### **TODO** Response example
+### Paging 
 
+Pages are changed by adding parameter `page=<page_number>` to rest url. Default page is 1. 
 
+```json
+{
+  "page": 1,
+  "page_count": 1,
+  "data": [
 
-### **TODO** Paging
+  ]
+}
+```
 
 ## Error response
-- contains country code (`ISO 3166-1 alpha-2`) that applies to user response message
 - Response message for user to be shown
 - optionally contains list of field in form that should be corrected
 - HTTP code is related to response
 
-
-### **TODO** Example
-
+```json
+{
+  "name": "name of error, helps identifying problem",
+  "message": "Error message shown to used",
+  "errors //optional for detailed error": { 
+    "Suberror name": [
+        "User friendly message"
+    ],
+    "Suberror 2 name": [
+      {
+        "sub sub error 1 name": [
+          "User friendly message"
+        ],
+        "sub sub error 2 name": [
+          "User friendly message"
+        ]
+      }
+    ]
+  }
+}
+```
 
 # Types encoding standard
 
@@ -48,8 +76,3 @@ ie. `[Object]parametr=value`
 - represented by `String` `"yyyy-MM-dd HH:mm:ss"`
 - 24 hour format
 - timezone and other are defined for specific project
-
-#Changelog
-##08-06-16
-- created standard (Mikołaj pretended to be smart)
-- translated to English
